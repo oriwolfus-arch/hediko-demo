@@ -1,0 +1,514 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HEDIK | בוטים לוואטסאפ לעסקים</title>
+<meta name="description" content="HEDIK בונה לעסקים בוט וואטסאפ שקובע תורים, עונה על שאלות ושולח תזכורות. השאירו פרטים לשיחת היכרות.">
+<meta name="theme-color" content="#4F46E5">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5NiAxMDAiIHdpZHRoPSI5NiIgaGVpZ2h0PSIxMDAiPjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzRGNDZFNSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzA2QjZENCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxwYXRoIGZpbGw9InVybCgjZykiIGQ9Ik0yNCAwSDcyQTI0IDI0IDAgMCAxIDk2IDI0VjYwQTI0IDI0IDAgMCAxIDcyIDg0SDM0TDE0IDk4TDE2IDgwQTI0IDI0IDAgMCAxIDAgNjBWMjRBMjQgMjQgMCAwIDEgMjQgMFoiLz48ZyBmaWxsPSIjZmZmIj48cmVjdCB4PSIyNCIgeT0iMjAiIHdpZHRoPSIxMiIgaGVpZ2h0PSI0NCIgcng9IjYiLz48cmVjdCB4PSI2MCIgeT0iMjAiIHdpZHRoPSIxMiIgaGVpZ2h0PSI0NCIgcng9IjYiLz48Y2lyY2xlIGN4PSI0MSIgY3k9IjQyIiByPSIzLjgiLz48Y2lyY2xlIGN4PSI0OCIgY3k9IjQyIiByPSIzLjgiLz48Y2lyY2xlIGN4PSI1NSIgY3k9IjQyIiByPSIzLjgiLz48L2c+PC9zdmc+Cg==">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --brand:#4F46E5;
+  --brand-ink:#3730A3;
+  --wa:#25D366;
+  --wa-dark:#128C7E;
+  --wa-header:#075E54;
+  --wa-chat:#ECE5DD;
+  --wa-out:#DCF8C6;
+  --ink:#0F172A;
+  --ink-2:#334155;
+  --muted:#64748B;
+  --bg:#FFFFFF;
+  --soft:#F4F5F7;
+  --line:#E5E7EB;
+  --radius:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:"Heebo",system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.7;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit}
+.wrap{width:100%;max-width:1080px;margin:0 auto;padding:0 20px}
+h1,h2,h3{line-height:1.15;letter-spacing:-.02em}
+h1{font-size:clamp(2.15rem,8.4vw,3.4rem);font-weight:900}
+h2{font-size:clamp(1.65rem,5.6vw,2.35rem);font-weight:900;margin:0 0 12px}
+h3{font-weight:800}
+.lead{font-size:1.08rem;color:var(--ink-2);max-width:36rem}
+section{padding:80px 0}
+.section-soft{background:var(--soft)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:1.05rem;border:0;border-radius:999px;padding:15px 24px;cursor:pointer;transition:transform .15s ease,background .15s ease,box-shadow .15s ease,color .15s ease;text-align:center}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:none}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 10px 24px -12px rgba(79,70,229,.7)}
+.btn-primary:hover{background:var(--brand-ink)}
+.btn-secondary{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn-secondary:hover{border-color:var(--ink);background:#fff}
+.btn-block{width:100%}
+
+/* header */
+header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid transparent}
+header.scrolled{border-color:var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.nav .logo img{height:32px;width:auto}
+.nav-links{display:none;gap:22px;font-weight:500;color:var(--ink-2);font-size:.95rem}
+.nav-links a:hover{color:var(--brand)}
+.nav .btn{padding:9px 18px;font-size:.95rem;width:auto}
+
+/* hero */
+.hero{padding:36px 0 56px}
+.hero-grid{display:grid;gap:48px;align-items:center}
+.hero h1{margin:0 0 16px;max-width:14ch}
+.hero-cta{margin-top:28px}
+.hero-cta .btn{min-height:52px}
+
+/* phone + chat */
+.phone{width:100%;max-width:320px;margin:0 auto;background:#111;border-radius:36px;padding:10px;box-shadow:0 24px 50px -24px rgba(15,23,42,.45)}
+.screen{background:var(--wa-chat);border-radius:28px;overflow:hidden;height:480px;display:flex;flex-direction:column}
+.chat-top{background:var(--wa-header);color:#fff;display:flex;align-items:center;gap:10px;padding:10px 12px;flex:none}
+.chat-top .av{width:36px;height:36px;border-radius:50%;overflow:hidden;background:#fff;flex:none}
+.chat-top .av img{width:100%;height:100%;object-fit:cover}
+.chat-top b{display:block;font-size:.95rem;font-weight:700;line-height:1.2}
+.chat-top small{display:block;font-size:.72rem;opacity:.85;font-weight:400}
+.msgs{flex:1;overflow:auto;padding:10px 10px 12px;display:flex;flex-direction:column;gap:5px;scrollbar-width:none}
+.msgs::-webkit-scrollbar{display:none}
+.msg{max-width:86%;padding:7px 9px 3px;border-radius:12px;font-size:.88rem;line-height:1.4;position:relative;box-shadow:0 1px 0 rgba(0,0,0,.06);word-break:break-word}
+.msg.out{align-self:flex-start;background:var(--wa-out);border-top-right-radius:4px}
+.msg.in{align-self:flex-end;background:#fff;border-top-left-radius:4px}
+.msg time{display:block;text-align:left;font-size:.65rem;color:#667;margin-top:2px}
+.slots{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.slots i{font-style:normal;background:#fff;border:1px solid #cde9c0;border-radius:999px;padding:3px 10px;font-size:.8rem;font-weight:700;color:#1b5e20}
+.typing{align-self:flex-end;background:#fff;border-radius:12px;border-top-left-radius:4px;padding:10px 14px;display:none;gap:5px;align-items:center;box-shadow:0 1px 0 rgba(0,0,0,.06)}
+.typing.show{display:inline-flex}
+.typing span{width:7px;height:7px;border-radius:50%;background:#999;animation:dots 1s infinite}
+.typing span:nth-child(2){animation-delay:.15s}
+.typing span:nth-child(3){animation-delay:.3s}
+@keyframes dots{0%,80%,100%{opacity:.3;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
+
+/* problem */
+.problems{display:flex;flex-direction:column;gap:0;margin-top:36px;border-top:1px solid var(--line)}
+.problem-item{display:grid;grid-template-columns:auto 1fr;gap:16px;padding:22px 0;border-bottom:1px solid var(--line);align-items:start}
+.problem-item .num{font-weight:900;font-size:1.15rem;color:var(--brand);line-height:1.2;padding-top:2px}
+.problem-item h3{font-size:1.15rem;margin-bottom:4px}
+.problem-item p{color:var(--ink-2);font-size:1rem}
+
+/* offer carousel */
+#offer .wrap-head{padding:0 20px;max-width:1080px;margin:0 auto}
+.offer-scroll{margin-top:28px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:20px;-webkit-overflow-scrolling:touch;padding:4px 20px 28px;display:flex;gap:14px;scrollbar-width:thin}
+.offer-scroll::-webkit-scrollbar{height:6px}
+.offer-scroll::-webkit-scrollbar-thumb{background:#d1d5db;border-radius:999px}
+.offer-card{flex:0 0 min(78%,280px);scroll-snap-align:start;background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px 22px 26px;min-height:210px}
+.offer-card .ico{width:48px;height:48px;color:var(--brand);margin-bottom:18px}
+.offer-card .ico svg{width:48px;height:48px}
+.offer-card h3{font-size:1.2rem;margin-bottom:8px}
+.offer-card p{color:var(--ink-2);font-size:.98rem;line-height:1.5}
+
+/* steps */
+.steps{margin-top:36px;display:flex;flex-direction:column;gap:0;border-top:1px solid var(--line)}
+.step{display:grid;grid-template-columns:auto 1fr;gap:18px;padding:26px 0;border-bottom:1px solid var(--line);text-align:right}
+.step .n{width:44px;height:44px;border-radius:50%;background:var(--brand);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.05rem;flex:none}
+.step h3{font-size:1.2rem;margin-bottom:6px}
+.step p{color:var(--ink-2)}
+
+/* faq */
+.faq{margin-top:28px;text-align:right;border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;padding:20px 0;font-weight:800;font-size:1.05rem;display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";width:8px;height:8px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(45deg);transition:transform .2s;flex:none;margin-top:8px}
+.faq details[open] summary::after{transform:rotate(-135deg);margin-top:12px}
+.faq details p{padding:0 0 20px;color:var(--ink-2)}
+
+/* contact */
+#contact .box{background:#fff;border:1px solid var(--line);border-radius:24px;padding:28px 22px;max-width:520px}
+#contact h2{margin-bottom:8px}
+#contact .lead{margin-bottom:24px}
+.field{margin-bottom:16px}
+.field label{display:block;font-weight:700;font-size:.92rem;margin-bottom:6px}
+.field input,.field select{width:100%;border:1.5px solid var(--line);border-radius:14px;padding:13px 14px;background:#fff;color:var(--ink);font-size:16px;appearance:none}
+.field select{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path fill='none' stroke='%2364748B' stroke-width='2' d='M1 1l5 5 5-5'/></svg>");background-repeat:no-repeat;background-position:left 14px center}
+.field input:focus,.field select:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(79,70,229,.15)}
+.field.invalid input,.field.invalid select{border-color:#DC2626}
+.err{display:none;color:#DC2626;font-size:.82rem;margin-top:5px;font-weight:500}
+.field.invalid .err{display:block}
+.thanks{display:none;text-align:center;padding:28px 8px 8px}
+#contact.done form{display:none}
+#contact.done .thanks{display:block}
+.thanks .check{width:56px;height:56px;border-radius:50%;background:var(--brand);color:#fff;display:flex;align-items:center;justify-content:center;margin:0 auto 16px}
+.thanks h3{font-size:1.4rem;margin-bottom:8px}
+.thanks p{color:var(--ink-2)}
+
+/* footer */
+footer{padding:40px 0 160px;border-top:1px solid var(--line)}
+.foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+.foot img{height:28px;width:auto}
+.foot-links{display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--ink-2);font-weight:500;font-size:.95rem}
+.foot-links a:hover{color:var(--brand)}
+.copy{margin-top:20px;color:var(--muted);font-size:.85rem}
+
+/* fab */
+.wa-fab{position:fixed;right:16px;bottom:16px;left:auto;z-index:45;width:56px;height:56px;border-radius:50%;background:var(--wa);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px -6px rgba(37,211,102,.8)}
+.wa-fab:hover{transform:translateY(-2px)}
+.wa-fab svg{width:28px;height:28px}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+
+@media (min-width:720px){
+  .nav-links{display:flex}
+  .hero{padding:72px 0 96px}
+  .hero-grid{grid-template-columns:1.05fr .95fr;gap:56px}
+  .hero-cta .btn{width:auto;min-width:240px}
+  section{padding:96px 0}
+  .offer-card{flex-basis:260px}
+  #contact .box{padding:36px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal,.btn,.wa-fab,.faq summary::after{transition:none;animation:none}
+  .reveal{opacity:1;transform:none}
+  .typing span{animation:none}
+}
+</style>
+</head>
+<body>
+<header id="top">
+  <div class="wrap nav">
+    <a href="#top" class="logo" aria-label="HEDIK"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0NjAgMTAwIiB3aWR0aD0iNDYwIiBoZWlnaHQ9IjEwMCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNEY0NkU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMDZCNkQ0Ii8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHBhdGggZmlsbD0idXJsKCNnKSIgZD0iTTI0IDBINzJBMjQgMjQgMCAwIDEgOTYgMjRWNjBBMjQgMjQgMCAwIDEgNzIgODRIMzRMMTQgOThMMTYgODBBMjQgMjQgMCAwIDEgMCA2MFYyNEEyNCAyNCAwIDAgMSAyNCAwWiIvPjxnIGZpbGw9IiNmZmYiPjxyZWN0IHg9IjI0IiB5PSIyMCIgd2lkdGg9IjEyIiBoZWlnaHQ9IjQ0IiByeD0iNiIvPjxyZWN0IHg9IjYwIiB5PSIyMCIgd2lkdGg9IjEyIiBoZWlnaHQ9IjQ0IiByeD0iNiIvPjxjaXJjbGUgY3g9IjQxIiBjeT0iNDIiIHI9IjMuOCIvPjxjaXJjbGUgY3g9IjQ4IiBjeT0iNDIiIHI9IjMuOCIvPjxjaXJjbGUgY3g9IjU1IiBjeT0iNDIiIHI9IjMuOCIvPjwvZz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMjQgMTApIj48ZyBmaWxsPSIjMEYxNzJBIj4KPHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjE2IiBoZWlnaHQ9IjgwIi8+PHJlY3QgeD0iNDgiIHk9IjAiIHdpZHRoPSIxNiIgaGVpZ2h0PSI4MCIvPjxyZWN0IHg9IjE2IiB5PSIzMiIgd2lkdGg9IjMyIiBoZWlnaHQ9IjE2Ii8+CjxyZWN0IHg9IjgwIiB5PSIwIiB3aWR0aD0iMTYiIGhlaWdodD0iODAiLz48cmVjdCB4PSI4MCIgeT0iMCIgd2lkdGg9IjQ4IiBoZWlnaHQ9IjE2Ii8+PHJlY3QgeD0iODAiIHk9IjMyIiB3aWR0aD0iNDIiIGhlaWdodD0iMTYiLz48cmVjdCB4PSI4MCIgeT0iNjQiIHdpZHRoPSI0OCIgaGVpZ2h0PSIxNiIvPgo8cGF0aCBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0xNDQgMEgxODBBNDAgNDAgMCAwIDEgMTgwIDgwSDE0NFpNMTYwIDE2VjY0SDE4MEEyNCAyNCAwIDAgMCAxODAgMTZaIi8+Cjxwb2x5Z29uIHBvaW50cz0iMjg0LDM0IDMxMCwwIDMzMCwwIDI4NCw2MCIvPjxwb2x5Z29uIHBvaW50cz0iMjk4LDQ0IDMzMiw4MCAzMTEsODAgMjg4LDU2Ii8+PHJlY3QgeD0iMjY4IiB5PSIwIiB3aWR0aD0iMTYiIGhlaWdodD0iODAiLz4KPC9nPgo8cmVjdCB4PSIyMzYiIHk9IjAiIHdpZHRoPSIxNiIgaGVpZ2h0PSI4MCIgZmlsbD0idXJsKCNnKSIvPjwvZz48L3N2Zz4K" alt="HEDIK" width="460" height="100"></a>
+    <nav class="nav-links" aria-label="ניווט">
+      <a href="#problem">הבעיה</a>
+      <a href="#offer">מה תקבלו</a>
+      <a href="#how">איך זה עובד</a>
+      <a href="#faq">שאלות</a>
+    </nav>
+    <a href="#contact" class="btn btn-primary">דברו איתנו</a>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>אף לקוח לא נשאר בלי תשובה</h1>
+      <p class="lead">בוט וואטסאפ שקובע תורים, עונה על שאלות ושולח תזכורות, גם כשאתם לא זמינים.</p>
+      <div class="hero-cta">
+        <a href="#contact" class="btn btn-primary btn-block">אני רוצה בוט לעסק</a>
+      </div>
+    </div>
+    <div class="phone" aria-label="הדמיה של שיחה עם הבוט">
+      <div class="screen">
+        <div class="chat-top">
+          <div class="av"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5NiAxMDAiIHdpZHRoPSI5NiIgaGVpZ2h0PSIxMDAiPjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzRGNDZFNSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzA2QjZENCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxwYXRoIGZpbGw9InVybCgjZykiIGQ9Ik0yNCAwSDcyQTI0IDI0IDAgMCAxIDk2IDI0VjYwQTI0IDI0IDAgMCAxIDcyIDg0SDM0TDE0IDk4TDE2IDgwQTI0IDI0IDAgMCAxIDAgNjBWMjRBMjQgMjQgMCAwIDEgMjQgMFoiLz48ZyBmaWxsPSIjZmZmIj48cmVjdCB4PSIyNCIgeT0iMjAiIHdpZHRoPSIxMiIgaGVpZ2h0PSI0NCIgcng9IjYiLz48cmVjdCB4PSI2MCIgeT0iMjAiIHdpZHRoPSIxMiIgaGVpZ2h0PSI0NCIgcng9IjYiLz48Y2lyY2xlIGN4PSI0MSIgY3k9IjQyIiByPSIzLjgiLz48Y2lyY2xlIGN4PSI0OCIgY3k9IjQyIiByPSIzLjgiLz48Y2lyY2xlIGN4PSI1NSIgY3k9IjQyIiByPSIzLjgiLz48L2c+PC9zdmc+Cg==" alt=""></div>
+          <div><b>העסק שלך</b><small>בוט · מחובר</small></div>
+        </div>
+        <div class="msgs" id="chatMsgs">
+          <div class="typing" id="typing" aria-hidden="true"><span></span><span></span><span></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-soft" id="problem">
+  <div class="wrap">
+    <h2 class="reveal">כל הודעה שלא נענית היא לקוח שהולך</h2>
+    <p class="lead reveal">רוב הלקוחות כותבים בוואטסאפ ומצפים לתשובה מהירה. אבל כשאתם עם לקוח, בטיפול או אחרי שעות העבודה, אין מי שיענה.</p>
+    <div class="problems">
+      <div class="problem-item reveal">
+        <div class="num">01</div>
+        <div>
+          <h3>הודעות שמחכות שעות</h3>
+          <p>לקוח ששואל ולא מקבל תשובה פונה לעסק הבא. אחרי שעות העבודה הוואטסאפ פשוט שותק.</p>
+        </div>
+      </div>
+      <div class="problem-item reveal">
+        <div class="num">02</div>
+        <div>
+          <h3>תורים שלא מגיעים אליהם</h3>
+          <p>בלי תזכורת, לקוחות שוכחים. כל תור ריק הוא זמן וכסף שהלכו לאיבוד.</p>
+        </div>
+      </div>
+      <div class="problem-item reveal">
+        <div class="num">03</div>
+        <div>
+          <h3>אותן שאלות שוב ושוב</h3>
+          <p>״מה שעות הפעילות?״, ״כמה זה עולה?״, ״איפה חונים?״. הצוות עונה על אותן שאלות במקום לעבוד.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="offer">
+  <div class="wrap-head">
+    <h2 class="reveal">מה תקבלו</h2>
+    <p class="lead reveal">הכל מוכן לעסק שלכם, מההקמה ועד הליווי השוטף.</p>
+  </div>
+  <div class="offer-scroll" aria-label="מה תקבלו">
+    <article class="offer-card reveal">
+      <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.5L3 21l2-5.5A8.4 8.4 0 1 1 21 11.5z"/><path d="M8 12h8M12 8v8"/></svg></div>
+      <h3>הקמת בוט</h3>
+      <p>בוט מותאם שמדבר בטון של העסק שלכם.</p>
+    </article>
+    <article class="offer-card reveal">
+      <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.5L3 21l2-5.5A8.4 8.4 0 1 1 21 11.5z"/></svg></div>
+      <h3>חיבור לוואטסאפ</h3>
+      <p>עובד על מספר הוואטסאפ של העסק.</p>
+    </article>
+    <article class="offer-card reveal">
+      <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M9 15l2 2 4-4"/></svg></div>
+      <h3>תורים ביומן</h3>
+      <p>קביעה, ביטול והזזה ישר ליומן שלכם.</p>
+    </article>
+    <article class="offer-card reveal">
+      <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M8 7h8M8 11h5"/></svg></div>
+      <h3>לומד את העסק</h3>
+      <p>עונה לפי המידע, השעות והמחירים שלכם.</p>
+    </article>
+    <article class="offer-card reveal">
+      <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></div>
+      <h3>תזכורות אוטומטיות</h3>
+      <p>הודעה לפני התור, עם אפשרות לאשר או לבטל.</p>
+    </article>
+    <article class="offer-card reveal">
+      <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></div>
+      <h3>ליווי חודשי</h3>
+      <p>תחזוקה, שינויים ותמיכה אחרי שהבוט עולה.</p>
+    </article>
+  </div>
+</section>
+
+<section class="section-soft" id="how">
+  <div class="wrap">
+    <h2 class="reveal">איך זה עובד</h2>
+    <p class="lead reveal">אנחנו עושים את כל העבודה. אתם רק מספרים לנו איך העסק שלכם עובד.</p>
+    <div class="steps">
+      <div class="step reveal">
+        <div class="n">1</div>
+        <div>
+          <h3>שיחת היכרות</h3>
+          <p>מבינים את העסק, את הלקוחות ואת השאלות שחוזרות על עצמן.</p>
+        </div>
+      </div>
+      <div class="step reveal">
+        <div class="n">2</div>
+        <div>
+          <h3>בונים את הבוט</h3>
+          <p>מאפיינים, כותבים ומחברים ליומן ולמערכות שלכם.</p>
+        </div>
+      </div>
+      <div class="step reveal">
+        <div class="n">3</div>
+        <div>
+          <h3>עולים לאוויר</h3>
+          <p>הבוט מתחיל לעבוד בוואטסאפ של העסק, ואנחנו מכוונים אותו לפי הפידבק שלכם.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <h2 class="reveal">שאלות נפוצות</h2>
+    <div class="faq reveal">
+      <details>
+        <summary>כמה זה עולה?</summary>
+        <p>המחיר תלוי בצרכים של העסק: דמי הקמה חד-פעמיים ומנוי חודשי שכולל אחסון, תחזוקה, שינויים ותמיכה. בשיחת ההיכרות נבין מה אתם צריכים ונבנה לכם הצעה.</p>
+      </details>
+      <details>
+        <summary>הבוט עובד על מספר הוואטסאפ של העסק?</summary>
+        <p>כן. הבוט עובד דרך WhatsApp Business הרשמי, כך שהלקוחות שלכם ממשיכים לכתוב למספר שהם מכירים.</p>
+      </details>
+      <details>
+        <summary>מה קורה כשהבוט לא יודע לענות?</summary>
+        <p>הוא מעביר את השיחה לנציג אנושי מהעסק, כדי שאף לקוח לא יישאר בלי מענה.</p>
+      </details>
+      <details>
+        <summary>אפשר לשנות את התשובות של הבוט בהמשך?</summary>
+        <p>בטח. שינויים פשוטים תוכלו לעשות בעצמכם, ושינויים גדולים יותר אנחנו עושים בשבילכם במסגרת המנוי.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="section-soft" id="contact">
+  <div class="wrap">
+    <div class="box reveal">
+      <h2>דברו איתנו</h2>
+      <p class="lead">השאירו פרטים ונחזור אליכם לשיחת היכרות קצרה, בלי התחייבות.</p>
+      <form id="contactForm" novalidate>
+        <div class="field">
+          <label for="f-name">שם</label>
+          <input id="f-name" name="name" autocomplete="name" required>
+          <span class="err">נא למלא שם</span>
+        </div>
+        <div class="field">
+          <label for="f-phone">טלפון</label>
+          <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="05X-XXXXXXX" required>
+          <span class="err">נא למלא מספר טלפון תקין</span>
+        </div>
+        <div class="field">
+          <label for="f-type">סוג העסק</label>
+          <select id="f-type" name="type" required>
+            <option value="">בחרו...</option>
+            <option>מספרה או קוסמטיקה</option>
+            <option>סטודיו, מאמן/ת או מטפל/ת</option>
+            <option>משרד (עו״ד, רו״ח, ביטוח)</option>
+            <option>חנות או מסעדה</option>
+            <option>אחר</option>
+          </select>
+          <span class="err">נא לבחור סוג עסק</span>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">שליחת פרטים</button>
+      </form>
+      <div class="thanks" role="status">
+        <div class="check" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></div>
+        <h3>תודה, הפרטים התקבלו</h3>
+        <p>נחזור אליכם בהקדם לשיחת היכרות.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0NjAgMTAwIiB3aWR0aD0iNDYwIiBoZWlnaHQ9IjEwMCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNEY0NkU1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMDZCNkQ0Ii8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHBhdGggZmlsbD0idXJsKCNnKSIgZD0iTTI0IDBINzJBMjQgMjQgMCAwIDEgOTYgMjRWNjBBMjQgMjQgMCAwIDEgNzIgODRIMzRMMTQgOThMMTYgODBBMjQgMjQgMCAwIDEgMCA2MFYyNEEyNCAyNCAwIDAgMSAyNCAwWiIvPjxnIGZpbGw9IiNmZmYiPjxyZWN0IHg9IjI0IiB5PSIyMCIgd2lkdGg9IjEyIiBoZWlnaHQ9IjQ0IiByeD0iNiIvPjxyZWN0IHg9IjYwIiB5PSIyMCIgd2lkdGg9IjEyIiBoZWlnaHQ9IjQ0IiByeD0iNiIvPjxjaXJjbGUgY3g9IjQxIiBjeT0iNDIiIHI9IjMuOCIvPjxjaXJjbGUgY3g9IjQ4IiBjeT0iNDIiIHI9IjMuOCIvPjxjaXJjbGUgY3g9IjU1IiBjeT0iNDIiIHI9IjMuOCIvPjwvZz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMjQgMTApIj48ZyBmaWxsPSIjMEYxNzJBIj4KPHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjE2IiBoZWlnaHQ9IjgwIi8+PHJlY3QgeD0iNDgiIHk9IjAiIHdpZHRoPSIxNiIgaGVpZ2h0PSI4MCIvPjxyZWN0IHg9IjE2IiB5PSIzMiIgd2lkdGg9IjMyIiBoZWlnaHQ9IjE2Ii8+CjxyZWN0IHg9IjgwIiB5PSIwIiB3aWR0aD0iMTYiIGhlaWdodD0iODAiLz48cmVjdCB4PSI4MCIgeT0iMCIgd2lkdGg9IjQ4IiBoZWlnaHQ9IjE2Ii8+PHJlY3QgeD0iODAiIHk9IjMyIiB3aWR0aD0iNDIiIGhlaWdodD0iMTYiLz48cmVjdCB4PSI4MCIgeT0iNjQiIHdpZHRoPSI0OCIgaGVpZ2h0PSIxNiIvPgo8cGF0aCBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0xNDQgMEgxODBBNDAgNDAgMCAwIDEgMTgwIDgwSDE0NFpNMTYwIDE2VjY0SDE4MEEyNCAyNCAwIDAgMCAxODAgMTZaIi8+Cjxwb2x5Z29uIHBvaW50cz0iMjg0LDM0IDMxMCwwIDMzMCwwIDI4NCw2MCIvPjxwb2x5Z29uIHBvaW50cz0iMjk4LDQ0IDMzMiw4MCAzMTEsODAgMjg4LDU2Ii8+PHJlY3QgeD0iMjY4IiB5PSIwIiB3aWR0aD0iMTYiIGhlaWdodD0iODAiLz4KPC9nPgo8cmVjdCB4PSIyMzYiIHk9IjAiIHdpZHRoPSIxNiIgaGVpZ2h0PSI4MCIgZmlsbD0idXJsKCNnKSIvPjwvZz48L3N2Zz4K" alt="HEDIK" width="460" height="100">
+      <div class="foot-links">
+        <a href="#offer">מה תקבלו</a>
+        <a href="#how">איך זה עובד</a>
+        <a href="#faq">שאלות</a>
+        <a href="#contact">השארת פרטים</a>
+      </div>
+    </div>
+    <p class="copy">© <span id="year"></span> HEDIK. בוטים לוואטסאפ לעסקים.</p>
+  </div>
+</footer>
+
+<a href="#contact" class="wa-fab" aria-label="מעבר לטופס יצירת קשר">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.5 2 2 6.36 2 11.76c0 1.9.56 3.68 1.54 5.2L2 22l5.2-1.5a10.2 10.2 0 0 0 4.84 1.2h.04c5.54 0 10.04-4.36 10.04-9.76C22.12 6.36 17.58 2 12.04 2zm5.84 13.84c-.24.68-1.4 1.26-1.94 1.34-.5.06-1.12.1-1.8-.12-.42-.12-.95-.3-1.64-.6-2.88-1.24-4.76-4.14-4.9-4.34-.14-.2-1.16-1.54-1.16-2.94s.74-2.08 1-2.36c.24-.28.54-.34.72-.34h.52c.16 0 .4-.06.62.48.24.56.8 1.94.86 2.08.08.14.12.3.02.48-.1.18-.14.3-.28.46-.14.16-.3.36-.42.48-.14.14-.28.28-.12.54.16.26.7 1.16 1.5 1.88 1.04.92 1.9 1.2 2.18 1.34.28.14.44.12.6-.06.18-.2.72-.84.92-1.12.2-.28.4-.24.66-.14.28.1 1.74.82 2.04.98.3.14.5.22.58.34.08.14.08.78-.16 1.46z"/></svg>
+</a>
+
+<script>
+(function(){
+  const year = document.getElementById("year");
+  if (year) year.textContent = new Date().getFullYear();
+
+  const header = document.querySelector("header");
+  addEventListener("scroll", () => header.classList.toggle("scrolled", scrollY > 8), {passive:true});
+
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const shot = new URLSearchParams(location.search).has("shot");
+  if (shot){
+    document.documentElement.classList.add("shot");
+    addEventListener("load", () => {
+      document.title = "H=" + document.documentElement.scrollHeight;
+    });
+  }
+
+  const io = (!reduced && "IntersectionObserver" in window)
+    ? new IntersectionObserver(entries => {
+        entries.forEach(en => {
+          if (en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); }
+        });
+      }, {threshold: .12})
+    : null;
+  document.querySelectorAll(".reveal").forEach(el => {
+    if (io && !shot) io.observe(el);
+    else el.classList.add("in");
+  });
+
+  const messages = [
+    {from:"out", text:"היי, אפשר לקבוע תור לשבוע הבא?", time:"21:47"},
+    {from:"in", html:"בטח! יש לנו תורים פנויים ביום שלישי:<div class='slots'><i>09:30</i><i>12:00</i><i>16:15</i></div>", time:"21:47"},
+    {from:"out", text:"16:15 מעולה", time:"21:48"},
+    {from:"in", html:"נקבע ✅ יום שלישי ב-16:15.<br>אשלח לך תזכורת יום לפני. צריך עוד משהו?", time:"21:48"},
+    {from:"out", text:"יש חניה באזור?", time:"21:48"},
+    {from:"in", html:"כן, יש חניון ציבורי צמוד לבניין", time:"21:48"}
+  ];
+
+  const box = document.getElementById("chatMsgs");
+  const typing = document.getElementById("typing");
+
+  function el(msg){
+    const d = document.createElement("div");
+    d.className = "msg " + msg.from;
+    if (msg.html) d.innerHTML = msg.html;
+    else d.textContent = msg.text;
+    const t = document.createElement("time");
+    t.textContent = msg.time;
+    d.appendChild(t);
+    return d;
+  }
+  function scrollChat(){ box.scrollTop = box.scrollHeight; }
+  function wait(ms){ return new Promise(r => setTimeout(r, ms)); }
+
+  async function playChat(){
+    if (reduced || shot){
+      typing.remove();
+      messages.forEach(m => box.appendChild(el(m)));
+      scrollChat();
+      return;
+    }
+    for (const m of messages){
+      if (m.from === "in"){
+        typing.classList.add("show");
+        scrollChat();
+        await wait(900);
+        typing.classList.remove("show");
+      }
+      box.insertBefore(el(m), typing);
+      scrollChat();
+      await wait(m.from === "out" ? 700 : 850);
+    }
+  }
+
+  if (shot || reduced) playChat();
+  else if ("IntersectionObserver" in window){
+    const once = new IntersectionObserver(entries => {
+      if (entries.some(e => e.isIntersecting)){
+        once.disconnect();
+        playChat();
+      }
+    }, {threshold: .3});
+    once.observe(document.querySelector(".phone"));
+  } else playChat();
+
+  const form = document.getElementById("contactForm");
+  const phoneOk = v => {
+    const n = v.replace(/[\s-]/g, "");
+    return /^(\+?972|0)5\d{8}$/.test(n) || /^0[2-9]\d{7}$/.test(n);
+  };
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    let ok = true;
+    const checks = [
+      ["f-name", v => v.trim().length > 1],
+      ["f-phone", phoneOk],
+      ["f-type", v => !!v]
+    ];
+    checks.forEach(([id, test]) => {
+      const input = document.getElementById(id);
+      const bad = !test(input.value);
+      input.closest(".field").classList.toggle("invalid", bad);
+      if (bad && ok){ input.focus(); ok = false; }
+    });
+    if (!ok) return;
+    document.getElementById("contact").classList.add("done");
+  });
+  form.querySelectorAll("input,select").forEach(el => {
+    el.addEventListener("input", () => el.closest(".field").classList.remove("invalid"));
+  });
+})();
+</script>
+</body>
+</html>
